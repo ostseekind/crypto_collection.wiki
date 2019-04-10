@@ -50,3 +50,4 @@ This does not look like a simple substitution cipher (as every position has a di
 In addition it is not a ceasar cipher as well (same reason)
 
 [CrypTool](https://www.cryptool.org/en/) is a very handy tool to analyse (and learn about) ciphers: 
+We can open the ciphertext file and analyse the content

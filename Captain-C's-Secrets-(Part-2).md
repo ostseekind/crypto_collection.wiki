@@ -52,5 +52,14 @@ In addition it is not a ceasar cipher as well (same reason)
 So there must be a key which defines how many positions a characters is shifted.
 
 [CrypTool](https://www.cryptool.org/en/) is a very handy tool to analyse (and learn about) ciphers: 
+
 We can open the ciphertext file and analyse the content
 ![](https://github.com/ostseekind/crypto_collection/blob/master/wiki-pics/1.png?raw=true)
+
+As we know already that it cannot be Caesar, let's have a look at Vignere.
+A Vignere cipher uses a square in which the letters of the alphabet are lined up once as columns and once as rows.
+The cipher character is determined by selecting the column based on the plaintext character and the row based on the key character.
+More information: [Wikipedia Vignere Cipher](https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher))
+
+
+

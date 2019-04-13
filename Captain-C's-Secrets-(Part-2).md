@@ -51,15 +51,39 @@ In addition it is not a ceasar cipher as well (same reason)
 
 So there must be a key which defines how many positions a characters is shifted.
 
+Let's try a Vignere Cipher which positions the letters of the alphabet in a square with plaintext characters as columns and key characters as rows as shown in the picture below
+![](https://github.com/ostseekind/crypto_collection/blob/master/wiki-pics/V.png?raw=true)
+More information: [Wikipedia Vignere Cipher](https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher))
+
+That means to decrypt we need to select the column based on the plaintext characters and the cell based on the ciphertext characters. The corresponding row is the key characters.
+For example:
+* m (plaintext) -> s (ciphertext) -> **G (row letter)**
+* u (plaintext) -> f (ciphertext) -> **L (row letter)**
+* c (plaintext) -> k (ciphertext) -> **I (row letter)**
+* c (plaintext) -> q (ciphertext) -> **O (row letter)**
+* t (plaintext) -> g (ciphertext) -> **N (row letter)**
+* f (plaintext) -> p (ciphertext) -> **K (row letter)**
+
+That seem's to work: at least the term "LION" could be part of the key...
+We need to continue like that until the key repeats. If we do not know enough plaintext letters, we would e.g. need to analyze letter frequencies or try to find meaningful words.
+
 [CrypTool](https://www.cryptool.org/en/) is a very handy tool to analyse (and learn about) ciphers: 
 
 We can open the ciphertext file and analyse the content
 ![](https://github.com/ostseekind/crypto_collection/blob/master/wiki-pics/1.png?raw=true)
 
-As we know already that it cannot be Caesar, let's have a look at Vignere.
-A Vignere cipher uses a square in which the letters of the alphabet are lined up once as columns and once as rows.
-The cipher character is determined by selecting the column based on the plaintext character and the row based on the key character.
-More information: [Wikipedia Vignere Cipher](https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher))
+Using "Ciphertext only" Analysis for Vignere in CrypTool we a derived key length of 8 charcters
+![](https://github.com/ostseekind/crypto_collection/blob/master/wiki-pics/2.png?raw=true)
+
+Let's accept that and "Continue"
+
+The derived key is "LIONKING"
+![](https://github.com/ostseekind/crypto_collection/blob/master/wiki-pics/3.png?raw=true)
+
+Let's "Decrypt"
+![](https://github.com/ostseekind/crypto_collection/blob/master/wiki-pics/4.png?raw=true)
+
+And we got the flag!
 
 
 

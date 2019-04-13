@@ -53,3 +53,4 @@ So there must be a key which defines how many positions a characters is shifted.
 
 [CrypTool](https://www.cryptool.org/en/) is a very handy tool to analyse (and learn about) ciphers: 
 We can open the ciphertext file and analyse the content
+![Analyze Content](wiki-pics/1.png)

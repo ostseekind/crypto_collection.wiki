@@ -1,8 +1,8 @@
-The Challenge had the following description
+The Challenge had the following **description**
 
 > We found one of Captain Cryptos secrets!!! Unfortunately it's encrypted... Please help us to decrypt the file and learn about one of Captain Cryptos secrets.
 
-The attached file had the following content:
+The **attached file** had the following content:
 > Qzcz dpr jlg kr kzeogm ca dpr vwibrd
 > Iaj mtwauqam, dbsc svgu eps Fev
 > Gnpzs'f wwek ew pr cmrt epoa mia kgmf oo arky
@@ -28,10 +28,10 @@ The attached file had the following content:
 > Xomcy rzsnd iaj duoyv wa zsm santryd zchxl
 > Gnp nznq qf sfkqgp{361j5p512h91325qiss4k1m2nj70on84t3588p243o7053j14s7g4072m4mrn4lm}
 
-Just from inspecting the file content you can see that there is a suspicious long "word" 
+Just from inspecting the file content you can see that there is a **suspicious long "word"** at the end of the file
 > sfkqgp{361j5p512h91325qiss4k1m2nj70on84t3588p243o7053j14s7g4072m4mrn4lm}
 
-This is most likely the flag, as from the opening challenge we know the flag format
+This is **most likely the flag**, as from the opening challenge we know the flag format
 > mucctf{lets_get_started}
 
 Following that lead the cipher seems to be a substitution cipher or some kind of rotation. 
@@ -51,9 +51,9 @@ In addition it is not a ceasar cipher as well (same reason)
 
 So there must be a key which defines how many positions a characters is shifted.
 
-Let's try a Vignere Cipher which positions the letters of the alphabet in a square with plaintext characters as columns and key characters as rows as shown in the picture below
+Let's try a **Vignere Cipher** which positions the letters of the alphabet in a square with plaintext characters as columns and key characters as rows as shown in the picture below
 ![](https://github.com/ostseekind/crypto_collection/blob/master/wiki-pics/V.png?raw=true)
-More information: [Wikipedia Vignere Cipher](https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher))
+(More information: [Wikipedia Vignere Cipher](https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher))
 
 That means to decrypt we need to select the column based on the plaintext characters and the cell based on the ciphertext characters. The corresponding row is the key characters.
 For example:
@@ -64,7 +64,7 @@ For example:
 * t (plaintext) -> g (ciphertext) -> **N (row letter)**
 * f (plaintext) -> p (ciphertext) -> **K (row letter)**
 
-That seem's to work: at least the term "LION" could be part of the key...
+That seem's to work: at least the term **"LION"** could be part of the key...
 We need to continue like that until the key repeats. If we do not know enough plaintext letters, we would e.g. need to analyze letter frequencies or try to find meaningful words.
 
 [CrypTool](https://www.cryptool.org/en/) is a very handy tool to analyse (and learn about) ciphers: 
@@ -77,13 +77,13 @@ Using "Ciphertext only" Analysis for Vignere in CrypTool we a derived key length
 
 Let's accept that and "Continue"
 
-The derived key is "LIONKING"
+The derived key is **"LIONKING"**
 ![](https://github.com/ostseekind/crypto_collection/blob/master/wiki-pics/3.png?raw=true)
 
 Let's "Decrypt"
 ![](https://github.com/ostseekind/crypto_collection/blob/master/wiki-pics/4.png?raw=true)
 
-And we got the flag!
+And we got the **flag**!
 
 
 
